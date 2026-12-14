@@ -39,3 +39,13 @@ APP REST y frontend web basica para Gestion de Tareas.
     -d "{\"title\":\"Tarea #${i}\"}"
   echo ""
 done`
+
+
+## Frontend
+La aplicación incluye una interfaz web para gestionar tareas desde el navegador.
+
+### Funcionalidades
+- Crear tareas nuevas.
+- Visualizar todas las tareas.
+- Marcar tareas como completadas.
+- Eliminar tareas.

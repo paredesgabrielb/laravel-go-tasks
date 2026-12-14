@@ -6,11 +6,11 @@ async function loadTasks() {
   const tasks = await res.json();
   const list = document.getElementById('task-list');
 
-  list.innerHTML = tasks.map(t =>` 
-    <li> 
+  list.innerHTML = tasks.map(t =>`
+    <li class="${t.completed ? 'done' : ''}">
       <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTask(${t.id}, this.checked)">
       <span>${t.title}</span>
-      <button onclick="deleteTask(${t.id})">Eliminar</button>
+      <button class="delete-button" type="button" onclick="deleteTask(${t.id})">Eliminar</button>
     </li>
   `).join('');
 }
