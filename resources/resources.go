@@ -2,10 +2,23 @@ package resources
 
 import (
 	"embed"
+	"fmt"
 	"io/fs"
 )
 
-//go:embed views
+//go:embed all:views
 var files embed.FS
 
-var Views, _ = fs.Sub(files, "views")
+var Views fs.FS
+
+func init() {
+	sub, err := fs.Sub(files, "views")
+	if err != nil {
+		panic(err)
+	}
+
+	Views = sub
+
+	content, err := fs.ReadFile(Views, "tasks/index.html")
+	fmt.Println("HTML CONTENT:", len(content), "ERROR:", err)
+}
